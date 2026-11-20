@@ -1,0 +1,57 @@
+{
+  calf,
+  callPackage,
+  lib,
+  lsp-plugins,
+  stdenvNoCC,
+
+  speaker-tuning-to-easyeffects ? callPackage ./speaker-tuning-to-easyeffects.nix { },
+}:
+lib.extendMkDerivation {
+  constructDrv = stdenvNoCC.mkDerivation;
+  excludeDrvArgNames = [
+    "devname"
+    "sink"
+    "variant"
+    "speaker-port-hook"
+    "enable-filters"
+    "disable-filers"
+  ];
+  extendDrvArgs =
+    finalAttrs:
+    {
+      src,
+      devname,
+      sink,
+      variant ? "balanced",
+      speaker-port-hook ? false,
+      enable-filters ? [ ],
+      disable-filters ? [ ],
+      ...
+    }@attrs:
+    attrs // {
+      name = "${devname}-pipewire-tuning";
+
+      outputs = [ "out" ] ++ lib.optional speaker-port-hook "wireplumber";
+      buildCommand = ''
+        ${lib.getExe' speaker-tuning-to-easyeffects "dolby_to_pipewire"} \
+          --no-activate --no-validate --no-color --variant ${variant} --target-sink ${sink} \
+          --speaker-port-hook ${if speaker-port-hook then "on" else "off"} \
+          --output-dir "$out/share/pipewire/pipewire.conf.d" \
+          ${lib.concatMapStringsSep " " (filter: "--enable ${filter}") enable-filters} \
+          ${lib.concatMapStringsSep " " (filter: "--disable ${filter}") disable-filters} \
+          ${finalAttrs.src}
+        ${lib.optionalString speaker-port-hook ''
+          mkdir -p $wireplumber/share
+          mv $out/share/pipewire/pipewire.conf.d/wireplumber $wireplumber/share/
+        ''}
+      '';
+
+      passthru = {
+        requiredLv2Packages = [
+          calf
+          lsp-plugins
+        ];
+      } // (attrs.passthru or { });
+    };
+}
