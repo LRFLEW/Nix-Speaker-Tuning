@@ -11,6 +11,7 @@ lib.extendMkDerivation {
   constructDrv = stdenvNoCC.mkDerivation;
   excludeDrvArgNames = [
     "devname"
+    "subsysid"
     "sink"
     "variant"
     "speaker-port-hook"
@@ -22,6 +23,7 @@ lib.extendMkDerivation {
     {
       src,
       devname,
+      subsysid,
       sink,
       variant ? "balanced",
       speaker-port-hook ? false,
@@ -29,8 +31,9 @@ lib.extendMkDerivation {
       disable-filters ? [ ],
       ...
     }@attrs:
-    attrs // {
-      name = "${devname}-pipewire-tuning";
+    attrs
+    // {
+      name = "${devname}-${subsysid}-pipewire-tuning";
 
       outputs = [ "out" ] ++ lib.optional speaker-port-hook "wireplumber";
       buildCommand = ''
@@ -52,6 +55,7 @@ lib.extendMkDerivation {
           calf
           lsp-plugins
         ];
-      } // (attrs.passthru or { });
+      }
+      // (attrs.passthru or { });
     };
 }

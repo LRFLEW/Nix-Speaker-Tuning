@@ -7,7 +7,11 @@
   python3Packages,
 }:
 let
-  tool-path = lib.concatMapStringsSep ":" (pkg: "${pkg}/bin") [ _7zz innoextract msitools ];
+  tool-path = lib.concatMapStringsSep ":" (pkg: "${pkg}/bin") [
+    _7zz
+    innoextract
+    msitools
+  ];
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "speaker-tuning-to-easyeffects";

@@ -9,6 +9,7 @@ lib.extendMkDerivation {
   constructDrv = stdenvNoCC.mkDerivation;
   excludeDrvArgNames = [
     "devname"
+    "subsysid"
     "sink"
     "variant"
     "speaker-port-hook"
@@ -20,12 +21,14 @@ lib.extendMkDerivation {
     {
       src,
       devname,
+      subsysid,
       enable-filters ? [ ],
       disable-filters ? [ ],
       ...
     }@attrs:
-    attrs // {
-      name = "${devname}-easyeffects-tuning";
+    attrs
+    // {
+      name = "${devname}-${subsysid}-easyeffects-tuning";
 
       buildCommand = ''
         ${lib.getExe' speaker-tuning-to-easyeffects "dolby_to_easyeffects"} \
