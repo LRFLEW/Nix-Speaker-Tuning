@@ -1,16 +1,32 @@
 {
-  _7zz,
   fetchFromGitHub,
-  innoextract,
   lib,
-  msitools,
   python3Packages,
+
+  _7zz,
+  alsa-utils,
+  innoextract,
+  lilv,
+  msitools,
+  procps,
 }:
 let
-  tool-path = lib.concatMapStringsSep ":" (pkg: "${pkg}/bin") [
+  tools = [
     _7zz
+    alsa-utils
     innoextract
+    lilv
     msitools
+    procps
+    # Additional optional dependencies that may be referenced at runtime:
+    #   easyeffects
+    #   flatpak
+    #   glib
+    #   pipewire
+    #   systemd
+    #   wireplumber
+    # These are used based on what's installed to the running system,
+    # so it's better to reference them via the current system environment.
   ];
 in
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -37,8 +53,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   # Update tool environment to search the specific nix store paths with the tools
   postPatch = ''
-    sed -i 's$shutil.which(name)$shutil.which(name, path="${tool-path}")$' lib/tool_env.py
-    sed -i 's$env = c_locale()$env = c_locale() | { "PATH": "${tool-path}" }$' lib/tool_env.py
+    cat >> lib/tool_env.py <<EOF
+    
+    def path() -> str:
+        sys_path = os.getenv("PATH", default="")
+        nix_path = "${lib.concatMapStringsSep ":" (pkg: "${pkg}/bin") tools}"
+        return nix_path if sys_path == "" else f"{nix_path}:{sys_path}"
+    EOF
+    sed -i 's$shutil.which(name)$shutil.which(name, path=path())$' lib/tool_env.py
+    sed -i 's$env = c_locale()$env = c_locale() | { "PATH": path() }$' lib/tool_env.py
   '';
 
   meta = {
