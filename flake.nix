@@ -44,7 +44,7 @@
       apps = forAllSystems (
         system:
         let
-          package = packages.${system}.speaker-tuning-to-easyeffects;
+          speaker-tuning-to-easyeffects = packages.${system}.speaker-tuning-to-easyeffects;
           lib = (import nixpkgs { inherit system; }).lib;
           forAllApps =
             apps: default: f:
@@ -60,12 +60,27 @@
           (
             app: description: {
               type = "app";
-              program = lib.getExe' package app;
-              meta = package.meta // {
+              program = lib.getExe' speaker-tuning-to-easyeffects app;
+              meta = speaker-tuning-to-easyeffects.meta // {
                 inherit description;
               };
             }
           )
+      );
+      generators = forAllSystems (
+        system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+          speaker-tuning-to-easyeffects = packages.${system}.speaker-tuning-to-easyeffects;
+        in
+        {
+          pipewire-config-template = pkgs.callPackage ./pipewire-config-template.nix {
+            inherit speaker-tuning-to-easyeffects;
+          };
+          easyeffects-config-template = pkgs.callPackage ./pipewire-config-template.nix {
+            inherit speaker-tuning-to-easyeffects;
+          };
+        }
       );
     };
 }
