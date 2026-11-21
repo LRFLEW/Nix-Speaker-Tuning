@@ -16,8 +16,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
   src = fetchFromGitHub {
     owner = "antoinecellerier";
     repo = "speaker-tuning-to-easyeffects";
-    rev = "c6a2ede871912543d228a277020531e6374632df";
-    hash = "sha256-A5sznCD62Xhy4QPPRXb52THWUpg1e+ZxU/H9uNg3duk=";
+    rev = "84d9f20a6877614db082651ecbed361ac7e9e8f8";
+    hash = "sha256-lxuBg1wb+IIjtQycw9Avw2wSjqV8WlwVrTA3oiYq/tE=";
   };
 
   pyproject = true;
