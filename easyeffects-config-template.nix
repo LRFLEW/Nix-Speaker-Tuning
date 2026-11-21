@@ -12,6 +12,7 @@ lib.extendMkDerivation {
     "subsysid"
     "sink"
     "variant"
+    "soundwire"
     "speaker-port-hook"
     "enable-filters"
     "disable-filers"

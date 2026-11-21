@@ -54,7 +54,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   # Update tool environment to search the specific nix store paths with the tools
   postPatch = ''
     cat >> lib/tool_env.py <<EOF
-    
+
     def path() -> str:
         sys_path = os.getenv("PATH", default="")
         nix_path = "${lib.concatMapStringsSep ":" (pkg: "${pkg}/bin") tools}"

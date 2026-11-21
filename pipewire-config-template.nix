@@ -14,6 +14,7 @@ lib.extendMkDerivation {
     "subsysid"
     "sink"
     "variant"
+    "soundwire"
     "speaker-port-hook"
     "enable-filters"
     "disable-filers"
@@ -26,6 +27,7 @@ lib.extendMkDerivation {
       subsysid,
       sink,
       variant ? "balanced",
+      soundwire ? false,
       speaker-port-hook ? false,
       enable-filters ? [ ],
       disable-filters ? [ ],
@@ -52,9 +54,9 @@ lib.extendMkDerivation {
 
       passthru = {
         requiredLv2Packages = [
-          calf
           lsp-plugins
-        ];
+        ]
+        ++ lib.optional (soundwire || (builtins.elem "virtual-bass" enable-filters)) calf;
       }
       // (attrs.passthru or { });
     };
