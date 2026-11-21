@@ -5,7 +5,7 @@
   lsp-plugins,
   stdenvNoCC,
 
-  speaker-tuning-to-easyeffects ? callPackage ./speaker-tuning-to-easyeffects.nix { },
+  speaker-tuning-to-easyeffects ? callPackage ../speaker-tuning-to-easyeffects.nix { },
 }:
 lib.extendMkDerivation {
   constructDrv = stdenvNoCC.mkDerivation;
@@ -13,6 +13,7 @@ lib.extendMkDerivation {
     "devname"
     "subsysid"
     "sink"
+    "converter"
     "variant"
     "soundwire"
     "speaker-port-hook"
@@ -26,6 +27,7 @@ lib.extendMkDerivation {
       devname,
       subsysid,
       sink,
+      converter ? speaker-tuning-to-easyeffects,
       variant ? "balanced",
       soundwire ? false,
       speaker-port-hook ? false,
@@ -39,7 +41,7 @@ lib.extendMkDerivation {
 
       outputs = [ "out" ] ++ lib.optional speaker-port-hook "wireplumber";
       buildCommand = ''
-        ${lib.getExe' speaker-tuning-to-easyeffects "dolby_to_pipewire"} \
+        ${lib.getExe' converter "dolby_to_pipewire"} \
           --no-activate --no-validate --no-color --variant ${variant} --target-sink ${sink} \
           --speaker-port-hook ${if speaker-port-hook then "on" else "off"} \
           --pipewire-confd-dir "$out/share/pipewire/pipewire.conf.d" \

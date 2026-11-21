@@ -1,7 +1,7 @@
 {
   pkgs ? import <nixpkgs> { },
-  config-template ? pkgs.callPackage ../pipewire-config-template.nix { },
-  extractors ? pkgs.callPackage ../extractors { },
+  config-template ? (import ../../generators { inherit pkgs; }).pipewire-config-template,
+  extractors ? import ../extractors { inherit pkgs; },
 }:
 let
   genSybsystems =

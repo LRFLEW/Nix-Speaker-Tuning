@@ -3,7 +3,7 @@
   lib,
   stdenvNoCC,
 
-  speaker-tuning-to-easyeffects ? callPackage ./speaker-tuning-to-easyeffects.nix { },
+  speaker-tuning-to-easyeffects ? callPackage ../speaker-tuning-to-easyeffects.nix { },
 }:
 lib.extendMkDerivation {
   constructDrv = stdenvNoCC.mkDerivation;
@@ -11,6 +11,7 @@ lib.extendMkDerivation {
     "devname"
     "subsysid"
     "sink"
+    "converter"
     "variant"
     "soundwire"
     "speaker-port-hook"
@@ -23,6 +24,7 @@ lib.extendMkDerivation {
       src,
       devname,
       subsysid,
+      converter ? speaker-tuning-to-easyeffects,
       enable-filters ? [ ],
       disable-filters ? [ ],
       ...
@@ -32,7 +34,7 @@ lib.extendMkDerivation {
       name = "${devname}-${subsysid}-easyeffects-tuning";
 
       buildCommand = ''
-        ${lib.getExe' speaker-tuning-to-easyeffects "dolby_to_easyeffects"} \
+        ${lib.getExe' converter "dolby_to_easyeffects"} \
           --no-reload --skip-ee-check --skip-closing --no-color \
           --output-dir "$out/share/easyeffects/output/${devname}-tuning" \
           --irs-dir "$out/share/easyeffects/irs/${devname}-tuning" \

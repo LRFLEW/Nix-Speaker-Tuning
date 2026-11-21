@@ -16,31 +16,12 @@
         ] f;
     in
     rec {
-      packages = forAllSystems (
-        system:
-        let
-          pkgs = import nixpkgs { inherit system; };
-        in
-        rec {
-          speaker-tuning-to-easyeffects = pkgs.callPackage ./speaker-tuning-to-easyeffects.nix { };
-          extractors = import ./extractors { inherit pkgs; };
-
-          pipewire-configs = import ./devices {
-            inherit pkgs extractors;
-            config-template = pkgs.callPackage ./pipewire-config-template.nix {
-              inherit speaker-tuning-to-easyeffects;
-            };
-          };
-          easyeffects-configs = import ./devices {
-            inherit pkgs extractors;
-            config-template = pkgs.callPackage ./easyeffects-config-template.nix {
-              inherit speaker-tuning-to-easyeffects;
-            };
-          };
-
-          default = speaker-tuning-to-easyeffects;
-        }
+      packages = forAllSystems (system: import ./packages { pkgs = import nixpkgs { inherit system; }; });
+      generators = forAllSystems (
+        system: import ./generators { pkgs = import nixpkgs { inherit system; }; }
       );
+      # Allows for running the script with `nix run`
+      # eg. `nix run nix-speaker-tuning#dolby_to_easyeffects -- --doctor`
       apps = forAllSystems (
         system:
         let
@@ -66,21 +47,6 @@
               };
             }
           )
-      );
-      generators = forAllSystems (
-        system:
-        let
-          pkgs = import nixpkgs { inherit system; };
-          speaker-tuning-to-easyeffects = packages.${system}.speaker-tuning-to-easyeffects;
-        in
-        {
-          pipewire-config-template = pkgs.callPackage ./pipewire-config-template.nix {
-            inherit speaker-tuning-to-easyeffects;
-          };
-          easyeffects-config-template = pkgs.callPackage ./pipewire-config-template.nix {
-            inherit speaker-tuning-to-easyeffects;
-          };
-        }
       );
     };
 }
