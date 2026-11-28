@@ -14,5 +14,5 @@ let
     ) attrs.subsystems;
 in
 pkgs.lib.genAttrs [
-  "framework-13-pro"
+  "framework-13-pro-ultra-series-3"
 ] (name: pkgs.callPackage ./${name}.nix { inherit extractors genSybsystems; })
