@@ -31,13 +31,13 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "speaker-tuning-to-easyeffects";
-  version = "2026.11-dev";
+  version = "2026.11";
 
   src = fetchFromGitHub {
     owner = "antoinecellerier";
     repo = "speaker-tuning-to-easyeffects";
-    rev = "84d9f20a6877614db082651ecbed361ac7e9e8f8";
-    hash = "sha256-lxuBg1wb+IIjtQycw9Avw2wSjqV8WlwVrTA3oiYq/tE=";
+    rev = "v2026.11";
+    hash = "sha256-I7Fh/7F9LK0+OOaZLPIEqR1wc+C5CUYlEF9Kl7Vp0os=";
   };
 
   pyproject = true;
