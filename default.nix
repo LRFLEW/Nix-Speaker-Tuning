@@ -2,6 +2,6 @@
   pkgs ? import <nixpkgs> { },
 }:
 {
-  packages = import ./packages;
-  generators = import ./generators;
+  packages = import ./packages { inherit pkgs; };
+  lib = import ./lib { inherit pkgs; };
 }

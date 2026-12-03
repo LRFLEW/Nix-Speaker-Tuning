@@ -17,9 +17,7 @@
     in
     rec {
       packages = forAllSystems (system: import ./packages { pkgs = import nixpkgs { inherit system; }; });
-      generators = forAllSystems (
-        system: import ./generators { pkgs = import nixpkgs { inherit system; }; }
-      );
+      lib = forAllSystems (system: import ./lib { pkgs = import nixpkgs { inherit system; }; });
       # Allows for running the script with `nix run`
       # eg. `nix run nix-speaker-tuning#dolby_to_easyeffects -- --doctor`
       apps = forAllSystems (

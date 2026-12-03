@@ -3,7 +3,7 @@
   lib,
   stdenvNoCC,
 
-  speaker-tuning-to-easyeffects ? callPackage ../speaker-tuning-to-easyeffects.nix { },
+  speaker-tuning-to-easyeffects,
 }:
 lib.extendMkDerivation {
   constructDrv = stdenvNoCC.mkDerivation;

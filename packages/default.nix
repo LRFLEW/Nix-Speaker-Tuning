@@ -2,20 +2,20 @@
   pkgs ? import <nixpkgs> { },
 }:
 let
-  generators = import ../generators { inherit pkgs; };
+  lib = import ../lib { inherit pkgs; };
 in
 rec {
   speaker-tuning-to-easyeffects = pkgs.callPackage ../speaker-tuning-to-easyeffects.nix { };
-  extractors = import ./extractors { inherit pkgs; };
+  default = speaker-tuning-to-easyeffects;
 
   pipewire-configs = import ./devices {
-    inherit pkgs extractors;
-    config-template = generators.pipewire-config-template;
+    inherit pkgs;
+    inherit (lib) extractors;
+    config-generator = lib.generators.pipewire-config;
   };
   easyeffects-configs = import ./devices {
-    inherit pkgs extractors;
-    config-template = generators.easyeffects-config-template;
+    inherit pkgs;
+    inherit (lib) extractors;
+    config-generator = lib.generators.easyeffects-config;
   };
-
-  default = speaker-tuning-to-easyeffects;
 }

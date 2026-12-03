@@ -1,7 +1,7 @@
 {
   pkgs ? import <nixpkgs> { },
-  config-template ? (import ../../generators { inherit pkgs; }).pipewire-config-template,
-  extractors ? import ../extractors { inherit pkgs; },
+  extractors ? (import ../../lib { inherit pkgs; }).extractors,
+  config-generator ? (import ../../lib { inherit pkgs; }).generators.pipewire-config-template,
 }:
 let
   genSybsystems =
@@ -9,7 +9,7 @@ let
     pkgs.lib.mapAttrs' (
       id: subsys:
       pkgs.lib.nameValuePair "subsys-${id}" (
-        config-template ((builtins.removeAttrs attrs [ "subsystems" ]) // subsys // { subsysid = id; })
+        config-generator ((builtins.removeAttrs attrs [ "subsystems" ]) // subsys // { subsysid = id; })
       )
     ) attrs.subsystems;
 in
