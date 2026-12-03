@@ -15,8 +15,8 @@ lib.extendMkDerivation {
     {
       name = builtins.baseNameOf path;
       buildCommand = ''
-        ${lib.getExe _7zz} e ${src} ${path}
-        mv ${builtins.baseNameOf path} $out
+        '${lib.getExe _7zz}' e '${src}' '${path}'
+        mv '${builtins.baseNameOf path}' "$out"
       '';
     };
 }

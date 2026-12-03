@@ -41,17 +41,17 @@ lib.extendMkDerivation {
 
       outputs = [ "out" ] ++ lib.optional speaker-port-hook "wireplumber";
       buildCommand = ''
-        ${lib.getExe' converter "dolby_to_pipewire"} \
-          --no-activate --no-validate --no-color --variant ${variant} --target-sink ${sink} \
+        '${lib.getExe' converter "dolby_to_pipewire"}' \
+          --no-activate --no-validate --no-color --variant '${variant}' --target-sink '${sink}' \
           --speaker-port-hook ${if speaker-port-hook then "on" else "off"} \
           --pipewire-confd-dir "$out/share/pipewire/pipewire.conf.d" \
           ${lib.optionalString speaker-port-hook ''
             --wireplumber-scripts-dir "$wireplumber/share/wireplumber/scripts" \
             --wireplumber-confd-dir "$wireplumber/share/wireplumber/wireplumber.conf.d" \
           ''} \
-          ${lib.concatMapStringsSep " " (filter: "--enable ${filter}") enable-filters} \
-          ${lib.concatMapStringsSep " " (filter: "--disable ${filter}") disable-filters} \
-          ${finalAttrs.src}
+          ${lib.concatMapStringsSep " " (filter: "--enable '${filter}'") enable-filters} \
+          ${lib.concatMapStringsSep " " (filter: "--disable '${filter}'") disable-filters} \
+          '${finalAttrs.src}'
       '';
 
       passthru = {
