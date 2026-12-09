@@ -1,7 +1,7 @@
 {
   pkgs ? import <nixpkgs> { },
 }:
-{
-  packages = import ./packages { inherit pkgs; };
+rec {
   lib = import ./lib { inherit pkgs; };
+  packages = import ./packages { inherit lib pkgs; };
 }
