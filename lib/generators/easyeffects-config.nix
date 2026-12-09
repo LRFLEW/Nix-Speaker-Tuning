@@ -23,7 +23,7 @@ lib.extendMkDerivation {
     {
       src,
       devname,
-      subsysid,
+      tuningname,
       converter ? speaker-tuning-to-easyeffects,
       enable-filters ? [ ],
       disable-filters ? [ ],
@@ -31,7 +31,7 @@ lib.extendMkDerivation {
     }@attrs:
     attrs
     // {
-      name = "${devname}-${subsysid}-easyeffects-tuning";
+      name = "${devname}-${tuningname}-easyeffects-tuning";
 
       buildCommand = ''
         '${lib.getExe' converter "dolby_to_easyeffects"}' \

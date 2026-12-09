@@ -25,7 +25,7 @@ lib.extendMkDerivation {
     {
       src,
       devname,
-      subsysid,
+      tuningname,
       sink,
       converter ? speaker-tuning-to-easyeffects,
       variant ? "balanced",
@@ -37,7 +37,7 @@ lib.extendMkDerivation {
     }@attrs:
     attrs
     // {
-      name = "${devname}-${subsysid}-pipewire-tuning";
+      name = "${devname}-${tuningname}-pipewire-tuning";
 
       outputs = [ "out" ] ++ lib.optional speaker-port-hook "wireplumber";
       buildCommand = ''
