@@ -36,7 +36,7 @@ $ nix-shell
 
 ### Installing PipeWire Filter-Chains or EasyEffects Templates System-Wide on NixOS
 
-To determine which device package you should use, you need to first identify the model of the device, then determine which audio subsystem ID your device uses. For this example, let's assume you're using a Framework 13 Pro (Ultra Series 3). To check your subdev ID, use can use the `--speaker-info` option and check either the "HDA codecs" or "PCI audio subsystem" sections. Below is an example of the output expected for a subdev ID of `F111000F`:
+To determine which device package you should use, you need to first identify the model of the device, then determine which tuning ID your device uses. For this example, let's assume you're using a Framework 13 Pro (Ultra Series 3). To check your tuning ID, use can use the `--speaker-info` option and check the "HDA codecs" section. The ID will be in the for of `dev-XXXX-subsys-YYYYYYYY`, where the X's are the last four digits of the Vendor ID, and the Y's are the "codec sybsystem". Below is an example of the output expected for a subdev ID of `dev-0285-subsys-F111000F`:
 
 ```bash
 $ dolby_to_pipewire --speaker-info
@@ -44,8 +44,6 @@ $ dolby_to_pipewire --speaker-info
 === HDA codecs ===
   Realtek ALC285 — Vendor: 0x10EC0285  Codec subsystem: 0xF111000F
 ...
-=== PCI audio subsystem ===
-  Controller subsystem: F111:000F
 ```
 
 From here, adding the tunings to your system config depends on whether you are using flakes for your system config:
@@ -112,17 +110,17 @@ To add your speaker tunings, select your device and subsystem under, and add it 
 ```nix
 # To add the PipeWire filter-chain to the system, add them to the PipeWire service
 services.pipewire.configPackages = [
-  speaker-tuning-packages.pipewire-configs.framework-13-pro-ultra-series-3.subdev-F111000F
+  speaker-tuning-packages.pipewire-configs.framework-13-pro-ultra-series-3.dev-0285-subdev-F111000F
 ];
 # If you device uses `speaker-port-hook = true`, additionally add this to
 # automiatically disable the tunings when headphones are connected:
 services.pipewire.wireplumber.extraConfig = [
-  speaker-tuning-packages.pipewire-configs.framework-13-pro-ultra-series-3.subdev-F111000F.wireplumber
+  speaker-tuning-packages.pipewire-configs.framework-13-pro-ultra-series-3.dev-0285-subdev-F111000F.wireplumber
 ];
 # To install the EasyEffects templates, simply add them to your system environment
 # (NOTE: These will appear under the "Community" tab of the presets window)
 environment.systemPackages = [
-  speaker-tuning-packages.easyeffects-configs.framework-13-pro-ultra-series-3.subdev-F111000F
+  speaker-tuning-packages.easyeffects-configs.framework-13-pro-ultra-series-3.dev-0285-subdev-F111000F
 ];
 ```
 
