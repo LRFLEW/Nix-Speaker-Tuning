@@ -57,7 +57,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
     def path() -> str:
         sys_path = os.getenv("PATH", default="")
-        nix_path = "${lib.concatMapStringsSep ":" (pkg: "${pkg}/bin") tools}"
+        nix_path = "${lib.makeBinPath tools}"
         return nix_path if sys_path == "" else f"{nix_path}:{sys_path}"
     EOF
     sed -i 's$shutil.which(name)$shutil.which(name, path=path())$' lib/tool_env.py
