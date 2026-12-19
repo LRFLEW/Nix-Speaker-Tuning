@@ -189,7 +189,7 @@ For a issue report, please include all the information required to identify the 
 * Any issues you may have encountered that requires attention or changes to how the derivation is defined
 * Optionally, any nix code you have tested for creating the device derivations
 
-For a pull request, I request that you match the current structure of the project, including using `lib.util.genTunings` to reduce the repetition with multiple tuning files. For this, I recommend checking out how the existing devices are defined in `packages/devices` here, and matching that style. If in doubt, feel free to just make an issue report instead.
+For a pull request, I request that you match the current structure of the project, including using `lib.util.genTunings` to reduce the repetition with multiple tuning files. For this, I recommend checking out how the existing devices are defined in `packages/devices` here, and matching that style. Additionally, I want to avoid  including any tuning files directly in this project to avoid potential legal issues. If in doubt, feel free to just make an issue report instead.
 
 [speaker-tuning-to-easyeffects]: https://github.com/antoinecellerier/speaker-tuning-to-easyeffects
 [_7zz]: https://search.nixos.org/packages?channel=unstable&query=_7zz#show=_7zz
