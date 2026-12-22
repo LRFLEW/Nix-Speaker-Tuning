@@ -126,6 +126,15 @@ environment.systemPackages = [
 
 **Note:** It's not recommended to install both the EasyEffects templates and PipeWire filter-chain at the same time. It's recommended you chose one or the other, and only add that one to your system.
 
+If you want to make any adjustments to the tunings, such as switching the variant or enabling an additional filter, you can use `overrideAttrs` on the config package to set the values you want. For example:
+
+```nix
+speaker-tuning-packages.pipewire-configs.framework-13-pro-ultra-series-3.dev-0285-subdev-F111000F.overrideAttrs {
+  variant = "detailed";
+  enable-filters = [ "virtual-bass" ];
+};
+```
+
 ### Generating New Device Configs
 
 This project provides its own mkDerivation extensions under `lib.<system>.generators` (or `lib.generators` when using this as a channel) to simplify the process of adding a speaker tuning to your system config that isn't currently provided by this project directly. To utilize these generators, you need to find the XML file for your speakers, and, if you're using the PipeWire config generator, the sink label for the speakers as well.
