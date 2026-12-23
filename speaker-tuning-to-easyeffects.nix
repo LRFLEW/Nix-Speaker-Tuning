@@ -1,34 +1,18 @@
 {
   fetchFromGitHub,
+  fetchpatch2,
   lib,
   python3Packages,
 
   _7zz,
   alsa-utils,
+  busybox,
   innoextract,
   lilv,
   msitools,
+  pipewire,
   procps,
 }:
-let
-  tools = [
-    _7zz
-    alsa-utils
-    innoextract
-    lilv
-    msitools
-    procps
-    # Additional optional dependencies that may be referenced at runtime:
-    #   easyeffects
-    #   flatpak
-    #   glib
-    #   pipewire
-    #   systemd
-    #   wireplumber
-    # These are used based on what's installed to the running system,
-    # so it's better to reference them via the current system environment.
-  ];
-in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "speaker-tuning-to-easyeffects";
   version = "2026.11.1";
@@ -51,17 +35,32 @@ python3Packages.buildPythonApplication (finalAttrs: {
     rich-argparse
   ];
 
-  # Update tool environment to search the specific nix store paths with the tools
-  postPatch = ''
-    cat >> lib/tool_env.py <<EOF
+  TOOLS_PATH = lib.makeBinPath [
+    _7zz
+    alsa-utils
+    busybox # for dmesg
+    innoextract
+    lilv
+    msitools
+    pipewire # for spa-json-dump
+    procps
+    # Additional optional dependencies may be referenced at runtime from the
+    # system environment. Those tools are only needed if they're already used
+    # by the system. See lib/tool_env.py's `_SYSTEM_TOOLS` for a list of
+    # programs that can be accessed from the system environment.
+  ];
 
-    def path() -> str:
-        sys_path = os.getenv("PATH", default="")
-        nix_path = "${lib.makeBinPath tools}"
-        return nix_path if sys_path == "" else f"{nix_path}:{sys_path}"
-    EOF
-    sed -i 's$shutil.which(name)$shutil.which(name, path=path())$' lib/tool_env.py
-    sed -i 's$env = c_locale()$env = c_locale() | { "PATH": path() }$' lib/tool_env.py
+  patches = [
+    # Add tool_env._TOOLS_PATH to use Custom Search Path for Non-System Tools - #191
+    (fetchpatch2 {
+      url = "https://patch-diff.githubusercontent.com/raw/antoinecellerier/speaker-tuning-to-easyeffects/pull/191.patch";
+      hash = "sha256-DaWe0sFSf5FNN6+Lt6SxMthcCpsqdlWcILMbpItROB0=";
+    })
+  ];
+
+  # Update the tool environment to search the specific nix store paths for tools
+  postPatch = ''
+    sed -i "s|@TOOLS_PATH@|$TOOLS_PATH|g" lib/tool_env.py
   '';
 
   meta = {
